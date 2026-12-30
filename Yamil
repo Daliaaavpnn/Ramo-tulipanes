@@ -1,0 +1,17 @@
+      - name: Unir video y audio desde Python
+        env:
+          PYTHONPATH: src
+          START_TIME: ${{ inputs.start_time }}
+          DURATION: ${{ inputs.duration }}
+        run: |
+          python -c "import subprocess, os; subprocess.run([
+            'ffmpeg', '-y',
+            '-i', 'media/1000050553.mp4',
+            '-ss', os.environ['START_TIME'],
+            '-t', os.environ['DURATION'],
+            '-i', 'media/amor_mio.mp3',
+            '-map', '0:v:0', '-map', '1:a:0',
+            '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+            '-c:a', 'aac', '-shortest',
+            'dist/salida_con_musica.mp4'
+          ], check=True)"
